@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 struct Account {
     int accNo;
@@ -13,8 +14,16 @@ char history[100][100];
 int count = 0;
 
 void record(char msg[]) {
-    if (count < 100)
-        strcpy(history[count++], msg);
+    if (count < 100) {
+        time_t t = time(NULL);
+        struct tm *tm_info = localtime(&t);
+        char date[30];
+
+        strftime(date, sizeof(date),
+                 "%d-%m-%Y %H:%M:%S", tm_info);
+
+        sprintf(history[count++], "%s | %s", msg, date);
+    }
 }
 
 void deposit() {
