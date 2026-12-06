@@ -66,6 +66,13 @@ void balance() {
     printf("Account Balance: Rs. %.2f\n", a.balance);
 }
 
+void accountDetails() {
+    printf("\n--- Account Details ---\n");
+    printf("Account Number: %d\n", a.accNo);
+    printf("Customer Name: %s\n", a.name);
+    printf("Balance: Rs. %.2f\n", a.balance);
+}
+
 void transactions() {
     printf("\n--- Transaction History ---\n");
     if (count == 0)
@@ -96,6 +103,7 @@ int main() {
         printf("3. Check Balance\n");
         printf("4. Transaction History\n");
         printf("5. Exit\n");
+	printf("6. Account Details\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
@@ -105,6 +113,8 @@ int main() {
             case 3: balance(); break;
             case 4: transactions(); break;
             case 5: printf("Thank you!\n"); break;
+	case 6: accountDetails();
+    break;
             default: printf("Invalid choice!\n");
         }
     } while (choice != 5);
